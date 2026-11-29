@@ -1,6 +1,7 @@
 package org.openmaptiles;
 
 import com.onthegomap.planetiler.Planetiler;
+import com.onthegomap.planetiler.config.ArgumentGroup;
 import com.onthegomap.planetiler.config.Arguments;
 import com.onthegomap.planetiler.reader.ShapefileOptions;
 import java.nio.file.Path;
@@ -15,9 +16,13 @@ public class OpenMapTilesMain {
     run(Arguments.fromArgsOrConfigFile(args));
   }
 
-  static void run(Arguments arguments) {
+  public static void run(Arguments arguments) {
     Path dataDir = Path.of("data");
-    Path sourcesDir = arguments.file("download_dir", "where downloaded sources go", dataDir.resolve("sources"));
+    Path sourcesDir = arguments.file(
+      ArgumentGroup.INPUT,
+      "download_dir=<dir>",
+      "where downloaded sources go",
+      dataDir.resolve("sources"));
 
     Planetiler.create(arguments)
       .setDefaultLanguages(OpenMapTilesSchema.LANGUAGES)

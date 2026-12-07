@@ -65,7 +65,7 @@ class OpenMapTilesTest {
       "tmpdir", tmpDir.resolve("tmp"),
 
       // Override output location
-      "mbtiles", dbPath
+      "output", dbPath
     ));
 
     mbtiles = Mbtiles.newReadOnlyDatabase(dbPath);

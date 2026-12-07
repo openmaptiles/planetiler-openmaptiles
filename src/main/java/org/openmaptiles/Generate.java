@@ -111,7 +111,7 @@ public class Generate {
 
   private static <T> T loadAndParseYaml(String url, PlanetilerConfig config, Class<T> clazz) throws IOException {
     LOGGER.info("reading {}", url);
-    try (var stream = Downloader.openStream(url, config)) {
+    try (var downloader = Downloader.create(config); var stream = downloader.openStream(url)) {
       // Jackson yaml parsing does not handle anchors and references, so first parse the input
       // using SnakeYAML, then parse SnakeYAML's output using Jackson to get it into our records.
       Map<String, Object> parsed = newYaml().load(stream);

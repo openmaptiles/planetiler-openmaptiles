@@ -55,8 +55,8 @@ public class OpenMapTilesMain {
         ShapefileOptions.builder().lowercaseAttributeNames(true).emptyStringsAsNull(true).build())
       // use --area=... argument, to set the region of the world to use if osm_path/osm_url are not set explicitly
       .addOsmSourceForArea(OpenMapTilesProfile.OSM_SOURCE, sourcesDir, "monaco")
-      // override with --mbtiles=... argument or MBTILES=... env var or mbtiles=... in a config file
-      .setOutput("mbtiles", dataDir.resolve("output.mbtiles"))
+      // override with --output=... or -o ..., the PLANETILER_OUTPUT=... env var, or output=... in a config file
+      .setOutput(dataDir.resolve("output.mbtiles"))
       .setAcknowledgments("""
         Acknowledgments
         Generated vector tiles are produced work of OpenStreetMap data.

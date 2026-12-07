@@ -111,12 +111,14 @@ jobs:
           repository: onthegomap/planetiler
           ref: main
           path: planetiler
+          # planetiler has other submodules too (planetiler-shortbread)
+          submodules: true
       - name: Checkout this PR planetiler-openmaptiles repo
         uses: actions/checkout@v7
         with:
           path: planetiler-openmaptiles
-      - name: Move planetiler-openmaptiles into planetiler
-        run: mv planetiler-openmaptiles planetiler
+      - name: Replace the planetiler-openmaptiles submodule with this PR
+        run: rm -rf planetiler/planetiler-openmaptiles && mv planetiler-openmaptiles planetiler
       - name: Cache data/sources
         uses: ./planetiler/planetiler-openmaptiles/.github/cache-sources-action
       - name: Set up JDK

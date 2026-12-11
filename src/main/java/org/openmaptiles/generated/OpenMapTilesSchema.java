@@ -999,6 +999,9 @@ public class OpenMapTilesSchema {
        * <li>"driveway"
        * <li>"alley"
        * <li>"parking_aisle"
+       * <li>"drive-through"
+       * <li>"emergency_access"
+       * <li>"slipway"
        * </ul>
        */
       public static final String SERVICE = "service";
@@ -1163,8 +1166,12 @@ public class OpenMapTilesSchema {
       public static final String SERVICE_DRIVEWAY = "driveway";
       public static final String SERVICE_ALLEY = "alley";
       public static final String SERVICE_PARKING_AISLE = "parking_aisle";
+      public static final String SERVICE_DRIVE_THROUGH = "drive-through";
+      public static final String SERVICE_EMERGENCY_ACCESS = "emergency_access";
+      public static final String SERVICE_SLIPWAY = "slipway";
       public static final Set<String> SERVICE_VALUES =
-        Set.of("spur", "yard", "siding", "crossover", "driveway", "alley", "parking_aisle");
+        Set.of("spur", "yard", "siding", "crossover", "driveway", "alley",
+          "parking_aisle", "drive-through", "emergency_access", "slipway");
       public static final String SURFACE_PAVED = "paved";
       public static final String SURFACE_UNPAVED = "unpaved";
       public static final Set<String> SURFACE_VALUES = Set.of("paved", "unpaved");

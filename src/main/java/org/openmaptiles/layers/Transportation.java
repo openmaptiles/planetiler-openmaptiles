@@ -127,7 +127,10 @@ public class Transportation implements
     FieldValues.SERVICE_CROSSOVER,
     FieldValues.SERVICE_DRIVEWAY,
     FieldValues.SERVICE_ALLEY,
-    FieldValues.SERVICE_PARKING_AISLE
+    FieldValues.SERVICE_PARKING_AISLE,
+    FieldValues.SERVICE_DRIVE_THROUGH,
+    FieldValues.SERVICE_EMERGENCY_ACCESS,
+    FieldValues.SERVICE_SLIPWAY
   );
   private static final Set<String> SURFACE_UNPAVED_VALUES = Set.of(
     "unpaved", "compacted", "dirt", "earth", "fine_gravel", "grass", "grass_paver", "gravel", "gravel_turf", "ground",

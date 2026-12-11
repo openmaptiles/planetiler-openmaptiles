@@ -848,6 +848,33 @@ class TransportationTest extends AbstractLayerTest {
     ))));
   }
 
+  @ParameterizedTest
+  @ValueSource(strings = {"drive-through", "emergency_access", "slipway"})
+  void testKeepServiceValues(String service) {
+    assertFeatures(13, List.of(Map.of(
+      "_layer", "transportation",
+      "class", "service",
+      "service", service,
+      "_minzoom", 13
+    )), process(lineFeature(Map.of(
+      "highway", "service",
+      "service", service
+    ))));
+  }
+
+  @Test
+  void testDropUnknownServiceValue() {
+    assertFeatures(13, List.of(Map.of(
+      "_layer", "transportation",
+      "class", "service",
+      "service", "<null>",
+      "_minzoom", 13
+    )), process(lineFeature(Map.of(
+      "highway", "service",
+      "service", "unknown_value"
+    ))));
+  }
+
   @Test
   void testMountainBikeTrail() {
     assertFeatures(13, List.of(Map.of(

@@ -34,6 +34,10 @@ available options.
 - For bigger bays whose label points show above Z9, centerline is used for Z9+
 - MVT IDs encoded as `{ID} * 10 + {1 for OSM nodes, 2 for OSM ways, 3 for OSM relations, 0 for any other source}` by
   default
+- With `--building-hide-outlines-with-parts=true`, add `--building-infer-min-heights=true` to reduce flickering
+  on 3D buildings at z14. Where walls overlap, a part can start at the roof of a lower part or the visible
+  building outline. Both need a height or level count. Explicit minimum heights and levels take precedence,
+  including zero. The option is off by default and skips footprints crossing a tile edge.
 
 ## Customizing
 
